@@ -1,0 +1,152 @@
+:root{--coral:#c0402b;--blue:#2f6fb2;--olive:#6f7a4f;--rose:#d99aae;--wine:#8e2442;--sun:#f2b33d;--ink:#1c1b19;--soft:#f6f2ea;--paper:#e9e2d6;--kraft:#d6b487;--line:#d8cfbf;--muted:#5f584d;--ease:cubic-bezier(.16,1,.3,1);--hh:64px;
+  --weave:repeating-linear-gradient(0deg,#ffffff59 0 1px,#0000 1px 4px),repeating-linear-gradient(90deg,#6e5c3c12 0 1px,#0000 1px 4px)}
+html{scroll-behavior:auto}
+.home main{overflow-x:clip}
+.home header{background:var(--ink)}
+/* замъгляване само на широк екран: иначе чупи фиксираното странично меню */
+@media (min-width:901px){.home header{background:#1c1b19e6;-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px)}}
+.home .strip{background:var(--ink);color:#cfc6b6}
+.home h1,.home h2{letter-spacing:-.035em;text-wrap:balance}
+.home h2{font-size:clamp(32px,5vw,64px);line-height:1.06}
+.home .btn{border-radius:99px;transition:background .2s,transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.accent{background:var(--coral);border-color:var(--coral);color:#fff;outline:1px dashed #ffffffb3;outline-offset:-7px}
+.btn.accent:hover{background:#a93522;border-color:#a93522}
+.btn.ghost{background:#ffffff80;border-color:var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:#fff}
+.more{display:inline-block;min-height:44px;line-height:44px;font-weight:700;font-size:18px;text-decoration:none;color:var(--coral)}
+.more:hover{text-decoration:underline}
+
+/* ---------- 3D сцената: ателие с ленен фон ---------- */
+.film{padding:0;color:var(--ink);background:var(--paper)}
+.stage3d{position:relative;overflow:hidden;background:radial-gradient(55% 65% at 72% 46%,#fffdf8 0,#fffdf800 70%),var(--weave),var(--paper)}
+#sky{display:block;position:absolute;inset:0;width:100%;height:100%;filter:blur(.7px);transform:scale(1.005);background:#dfe8f3}
+#scene{display:block;position:absolute;inset:0;width:100%;height:100%}
+.caps{position:relative;display:grid;gap:64px;padding-block:56px}
+.cap3d{max-width:560px}
+/* тъкан етикет */
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;color:#fff;background:var(--ink);padding:8px 14px;margin-bottom:18px;border-radius:3px;outline:1px dashed #ffffff80;outline-offset:-4px}
+.cap3d h1{font-size:clamp(36px,4.3vw,60px);line-height:1.06}
+.cap3d h2{font-size:clamp(40px,6vw,86px);line-height:1;margin:0}
+.cap3d p:not(.eyebrow){color:var(--muted);font-size:clamp(17px,1.5vw,20px);margin:18px 0 24px}
+.grad{color:var(--coral)}
+/* копчета за цвят */
+.looks{display:flex;gap:12px;margin-top:22px}
+.look{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s;
+  background:radial-gradient(circle at 38% 50%,#1c1b19 0 3px,#0000 3.5px),radial-gradient(circle at 62% 50%,#1c1b19 0 3px,#0000 3.5px),radial-gradient(circle,#0000 0 12px,#00000033 12.5px 14px,#0000 14.5px),var(--c);
+  box-shadow:inset 0 -3px 6px #0003,inset 0 2px 3px #fff6,0 3px 8px #0003}
+.look[aria-pressed="true"]{transform:scale(1.14);box-shadow:inset 0 -3px 6px #0003,0 0 0 3px var(--paper),0 0 0 5px var(--c)}
+.cap3d .hint3d{font-size:13px!important;margin:12px 0 0!important}
+/* етикети с размери */
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.sizes b{min-width:42px;padding:7px 6px;text-align:center;font-size:14px;border:1.5px dashed #7a6a50;border-radius:4px;background:#fffaf0;transition:background .2s,color .2s,transform .3s var(--ease)}
+.sizes b.on{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-6px) scale(1.12)}
+.dots,.hint{display:none}
+.no3d #sky,.no3d #scene,.no3d .looks,.no3d .hint3d,.no3d .sizes{display:none}
+.still #scene{position:relative;height:70vh}
+.still #sky{bottom:auto;height:70vh}
+.still .sizes{display:none}
+
+/* пълна версия: закачена сцена, управлявана от скрола */
+.fx .film{height:440vh}
+.fx .stage3d{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));touch-action:pan-y;cursor:grab}
+.fx .stage3d:active{cursor:grabbing}
+.fx .caps{position:absolute;inset:0;left:0;right:0;display:block;padding:0;pointer-events:none}
+.fx .cap3d{position:absolute;left:0;top:50%;translate:0 -50%;opacity:0;visibility:hidden}
+.fx .cap3d.on{visibility:visible}
+.fx .cap3d :is(a,button){pointer-events:auto}
+.fx .dots{display:flex;flex-direction:column;gap:10px;position:absolute;right:22px;top:50%;translate:0 -50%}
+.dots i{width:9px;height:9px;border-radius:9px;background:#7a6a5066;transition:height .35s var(--ease),background .35s}
+.dots i.on{height:26px;background:var(--ink)}
+.fx .hint{display:block;position:absolute;left:50%;bottom:26px;translate:-50% 0;font-size:13px;color:var(--muted);transition:opacity .3s;pointer-events:none}
+.fx .hint::after{content:"";display:block;width:1px;height:26px;margin:6px auto 0;background:linear-gradient(var(--muted),#0000);animation:hint 1.8s var(--ease) infinite}
+@keyframes hint{from{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}to{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- изречение върху тъмен плат ---------- */
+.say{position:relative;color:#f6f2ea;padding:16vh 0 18vh;background:repeating-linear-gradient(45deg,#ffffff0a 0 2px,#0000 2px 5px),#1f2430}
+.say::before{content:"";position:absolute;inset:14px;border:2px dashed #e9c98c80;border-radius:20px;pointer-events:none}
+.words{font-size:clamp(30px,5.2vw,68px);font-weight:800;line-height:1.16;letter-spacing:-.03em;max-width:20ch}
+.fx .words span{opacity:.18;transition:opacity .25s linear}
+.fx .words span.lit{opacity:1}
+
+/* ---------- големи снимки ---------- */
+.shows{background:var(--weave),var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:96px max(16px,calc(50vw - 600px));perspective:1400px}
+.show{text-align:center}
+.show .head h2{margin:0}
+.show .frame{position:relative;margin-top:24px;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:#ddd}
+.show .frame::before,.cat::before{content:"";position:absolute;inset:12px;border:2px dashed #ffffffcc;border-radius:16px;pointer-events:none;z-index:1}
+.show img{display:block;width:100%;height:100%;object-fit:cover}
+.fx .show .frame{transform:rotateX(calc((1 - var(--in,0))*14deg)) scale(calc(.88 + var(--in,0)*.12));transform-origin:50% 100%}
+.fx .show img{transform:scale(calc(1.18 - var(--p,0)*.18))}
+.fx .show:nth-child(2){translate:0 calc((.5 - var(--p,0))*80px)}
+
+/* ---------- категории: хоризонтална лента ---------- */
+.rail{background:var(--weave),var(--paper);padding:96px 0}
+.rail-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(16px,calc(50vw - 600px)) 16px;scroll-padding-inline:16px}
+.cat{position:relative;flex:0 0 min(78vw,420px);aspect-ratio:3/4;border-radius:24px;overflow:hidden;scroll-snap-align:start;color:#fff;text-decoration:none;background:#222}
+.cat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.cat .cap{position:absolute;left:0;right:0;bottom:0;padding:80px 28px 28px;background:linear-gradient(#0000,#000c)}
+.cat h3{font-size:28px;letter-spacing:-.02em}
+.cat .cap span{font-weight:700}
+.fx.wide .rail{height:240vh;padding:0}
+.fx.wide .rail-pin{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.fx.wide .rail-track{overflow:visible;width:max-content;padding-right:max(16px,calc(50vw - 600px));transform:translate3d(var(--x,0),0,0)}
+.fx.wide .cat{flex-basis:min(480px,calc((100vh - 230px)*.75))}
+@media (hover:hover) and (pointer:fine){.cat:hover img{transform:scale(1.05)}}
+
+/* ---------- избор на цвят: мостри плат ---------- */
+.lab{background:var(--weave),var(--soft);padding:120px 0}
+.lab .two{align-items:center}
+.lead{color:var(--muted);margin-bottom:28px;font-size:19px}
+.swatches{display:flex;gap:18px;margin-bottom:18px}
+.sw{width:56px;height:56px;border:0;cursor:pointer;background:var(--weave),var(--c);transition:transform .25s var(--ease)}
+.sw[aria-pressed="true"]{transform:scale(1.28) rotate(-8deg)}
+.sw:active{transform:scale(.94)}
+.pick{margin-bottom:28px;font-size:18px}
+.stage{display:grid;justify-items:center}
+.layer{grid-area:1/1;width:min(440px,100%);opacity:0;transform:scale(.96);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.layer.on{opacity:1;transform:none}
+.layer img{display:block;width:100%;height:auto;border-radius:24px}
+
+/* ---------- продукти и шоурум ---------- */
+.picks{padding:120px 0;background:var(--weave),var(--paper)}
+.picks .media{overflow:hidden;border-radius:18px}
+.picks .media .shot{border-radius:0;transition:transform .6s var(--ease)}
+/* цената е картонен етикет */
+.home .picks .card-link p{display:inline-block;margin-top:8px;padding:6px 14px 6px 34px;background:radial-gradient(circle at 17px 50%,var(--paper) 0 4px,#7a6a50 4px 6px,#0000 6.5px),var(--kraft);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+@media (hover:hover) and (pointer:fine){.picks .p-card:hover .shot{transform:scale(1.05)}}
+.visit{position:relative;background:var(--ink);color:#f6f2ea;padding:120px 0}
+.visit::before{content:"";position:absolute;left:14px;right:14px;top:14px;border-top:2px dashed #e9c98c80}
+.visit .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.visit .btn.alt{background:transparent;color:#fff}
+.visit .ph{background:#2a2825;border-color:#55504a;color:#b3aa9b;border-radius:24px}
+
+.pre{opacity:0;translate:0 32px}
+.showing{transition:opacity .6s var(--ease),translate .6s var(--ease)!important;opacity:1;translate:0 0}
+
+@media (max-width:900px){
+ .fx .cap3d{top:auto;bottom:24px;translate:0 0;right:0;max-width:none}
+ .fx .stage3d::after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(#eef2f900,#eef2f9ee 22%,#eef2f9 40%);pointer-events:none}
+ .fx .caps,.fx .dots{z-index:1}
+ .eyebrow{margin-bottom:10px}
+ .cap3d h1{font-size:30px}
+ .cap3d h2{font-size:38px}
+ .cap3d p:not(.eyebrow){margin:10px 0 14px;font-size:16px}
+ .cap3d:first-child .eyebrow,.cap3d:first-child>p:not(.eyebrow):not(.hint3d){display:none}
+ .cap3d:first-child .row{margin-top:14px}
+ .cap3d .btn{padding:0 18px;font-size:15px}
+ .looks{margin-top:14px;gap:14px}
+ .cap3d .hint3d{margin-top:8px!important;max-width:30ch!important}
+ .sizes{gap:6px}.sizes b{min-width:38px;padding:5px 6px;font-size:13px}
+ .fx .hint{display:none}
+ .fx .dots{top:24px;translate:0 0;right:18px}
+ .shows{grid-template-columns:1fr;gap:64px;padding-block:72px}
+ .fx .show:nth-child(2){translate:none}
+ .rail,.lab,.picks,.visit{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+ .layer,.layer.on{transition:none;transform:none}
+ .sw[aria-pressed="true"]{transform:scale(1.28)}
+ .pre{opacity:1;translate:none}
+}
+.sw{clip-path:polygon(0.0% 0%,7.1% 7%,14.3% 0%,21.4% 7%,28.6% 0%,35.7% 7%,42.9% 0%,50.0% 7%,57.1% 0%,64.3% 7%,71.4% 0%,78.6% 7%,85.7% 0%,92.9% 7%,100% 0.0%,93% 7.1%,100% 14.3%,93% 21.4%,100% 28.6%,93% 35.7%,100% 42.9%,93% 50.0%,100% 57.1%,93% 64.3%,100% 71.4%,93% 78.6%,100% 85.7%,93% 92.9%,100.0% 100%,92.9% 93%,85.7% 100%,78.6% 93%,71.4% 100%,64.3% 93%,57.1% 100%,50.0% 93%,42.9% 100%,35.7% 93%,28.6% 100%,21.4% 93%,14.3% 100%,7.1% 93%,0% 100.0%,7% 92.9%,0% 85.7%,7% 78.6%,0% 71.4%,7% 64.3%,0% 57.1%,7% 50.0%,0% 42.9%,7% 35.7%,0% 28.6%,7% 21.4%,0% 14.3%,7% 7.1%)}

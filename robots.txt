@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /cart
+Disallow: /account
+Sitemap: https://zani.bg/sitemap.xml
